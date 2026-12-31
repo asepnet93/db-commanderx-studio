@@ -21,6 +21,22 @@
 
 ---
 
+## Screenshots (Linux Desktop)
+
+### Multi-Engine Welcome Hub (9 SQL & NoSQL Engines)
+![DB CommanderX Studio Welcome Screen](docs/screenshots/01-welcome.png)
+
+### SQL Console, Schema Explorer & DataGrid (PostgreSQL)
+![PostgreSQL SQL Console and DataGrid](docs/screenshots/02-sql-console.png)
+
+### NoSQL Console & Collapsible JSON / BSON Tree Viewer (MongoDB)
+![MongoDB MQL Console and JSON/BSON Tree Viewer](docs/screenshots/03-mongodb-json.png)
+
+### Visual ERD Schema Designer (Orthogonal Auto-Layout & Relations)
+![ERD Schema Designer](docs/screenshots/04-erd-diagram.png)
+
+---
+
 ## Supported Database Engines (9)
 
 ### Relational SQL (6)
