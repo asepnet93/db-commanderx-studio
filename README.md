@@ -3,7 +3,7 @@
 **Universal Cross-Platform SQL & NoSQL Database Client — 9 Engines Out of the Box.**
 
 > **Publisher:** RUBRIKPULSA SOFTWARE  
-> **Official Platforms:** Linux (`.deb` Freeware) • Android (Google Play) • Windows (Microsoft Store) • iOS  
+> **Official Platforms:** Linux (`.deb` Freeware, Zero-Telemetry) • Android (Google Play) • Windows (Microsoft Store) • iOS *(Coming Soon)*  
 > *(Also compatible with ChromeOS via Google Play or Debian Linux environment)*
 
 ---
@@ -15,6 +15,7 @@
 | **Linux (`amd64` `.deb`)** | Freeware — Ubuntu, Linux Mint, Debian, Pop!_OS | [**Download Latest `.deb` Release**](https://github.com/asepnet93/db-commanderx-studio/releases/latest) |
 | **Android** | Official Google Play Store | [**Get it on Google Play**](https://play.google.com/store/apps/details?id=com.dbcommanderx.sqluniversal) |
 | **Windows** | Official Microsoft Store | [**Get it on Microsoft Store**](https://apps.microsoft.com/detail/9NH5VBF0667C) |
+| **iOS** | Apple App Store | *Coming Soon* |
 
 > **Zero External Java Required on Linux:** The `.deb` package bundles a self-contained Java 17 runtime (~80 MB). No separate JDK or external JDBC driver downloads are needed.
 
