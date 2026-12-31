@@ -2,7 +2,7 @@
 
 > **Official Changelog & Version History**  
 > **Publisher:** RUBRIKPULSA SOFTWARE  
-> **Platforms:** Android (Google Play) • Windows (Microsoft Store) • Linux (`.deb` Freeware) • iOS *(also compatible with ChromeOS via Google Play or Debian Linux environment)*  
+> **Platforms:** Linux (`.deb` Freeware, Zero-Telemetry) • Android (Google Play) • Windows (Microsoft Store) • iOS *(Coming Soon)* *(also compatible with ChromeOS via Google Play or Debian Linux environment)*  
 > **Supported Engines (9):** PostgreSQL, MySQL, MariaDB, SQLite, Microsoft SQL Server, Oracle Database, MongoDB, Redis, and Apache Cassandra
 
 **Security & Privacy Commitment:** DB CommanderX Studio connects directly from your device to your database servers with zero intermediary cloud servers. Credentials, SSH keys, and query history are encrypted locally on-device, and sensitive tokens are automatically redacted from logs.
@@ -10,7 +10,7 @@
 ---
 
 ## [v1.5.1] — December 2026
-**Platforms:** Android, Windows, Linux (`.deb`), iOS *(Shared Core Update)*  
+**Platforms:** Android, Windows, Linux (`.deb`) *(Shared Core — also prepared for upcoming iOS release)*  
 **Highlights:** Multi-Engine Console Stability, MongoDB Shell BSON Constructors, Consistent Redis `*SCAN` Inspection, Atomic Cassandra `BATCH` Scripting, and Cleaner Execution Diagnostics.
 
 ### Added
@@ -39,7 +39,7 @@
 ---
 
 ## [v1.5.0] — December 2026
-**Platforms:** Android, Windows, Linux (`.deb`), iOS  
+**Platforms:** Android, Windows, Linux (`.deb`) *(iOS Coming Soon)*  
 **Highlights:** Rebrand to **DB CommanderX Studio**, Full 9-Engine SQL & NoSQL Expansion (MongoDB, Redis, Apache Cassandra), SQL Schema Objects (`Views`, `Indices`, `Triggers`), Compact Connection Form, and Linux `.deb` Freeware Packaging.
 
 ### Added
@@ -83,7 +83,7 @@
 ---
 
 ## [v1.4.1] — November 2026
-**Platforms:** Android, Windows, iOS  
+**Platforms:** Android, Windows, iOS *(Pre-release)*  
 **Highlights:** Full Global English Localization & 5-Level Learn SQL Masterclass.
 
 ### Added
@@ -98,7 +98,7 @@
 ---
 
 ## [v1.4.0] — November 2026
-**Platforms:** iOS, Android, Windows  
+**Platforms:** iOS *(Pre-release)*, Android, Windows  
 **Highlights:** Native iOS Database Connectivity & Azure SQL Setup Guide.
 
 ### Added
