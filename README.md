@@ -94,4 +94,6 @@ For detailed installation, ChromeOS Debian Linux notes, and uninstall steps, see
 
 DB CommanderX Studio is proprietary freeware for Linux Desktop. See [LICENSE.md](LICENSE.md) for full terms.
 
+*Trademark Notice: All third-party product names and trademarks mentioned are the property of their respective owners and are used solely to indicate technical compatibility. DB CommanderX Studio is an independent product and is not affiliated with or endorsed by any of these organizations.*
+
 © 2026 Asep Ridwan / RUBRIKPULSA SOFTWARE. All Rights Reserved.
