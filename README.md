@@ -90,9 +90,14 @@ For detailed installation, ChromeOS Debian Linux notes, and uninstall steps, see
 
 ---
 
-## License
+## Licensing (Free for Individuals • Commercial for Teams)
 
-DB CommanderX Studio is proprietary freeware for Linux Desktop. See [LICENSE.md](LICENSE.md) for full terms.
+| Tier | Intended Use | Pricing |
+|---|---|---|
+| **Individual / Evaluation** | Personal non-commercial use, students, & pre-purchase team evaluation | **Free** *(via GitHub Releases)* |
+| **Commercial / Team Seat** | Companies, IT teams, & enterprise commercial workflows *(includes official B2B invoice, unique license key, & priority support)* | **$39 / seat / year** — [**Purchase Commercial License**](https://buy.polar.sh/polar_cl_OSCV4quceeyQvHiVBNPkaVp3Ob1rkUptb3agz2YF0xu) |
+
+See [LICENSE.md](LICENSE.md) for full licensing terms. For custom enterprise volume quotes or procurement questions, contact `support@rubrikpulsa.com`.
 
 *Trademark Notice: All third-party product names and trademarks mentioned are the property of their respective owners and are used solely to indicate technical compatibility. DB CommanderX Studio is an independent product and is not affiliated with or endorsed by any of these organizations.*
 
