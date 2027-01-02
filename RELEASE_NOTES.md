@@ -9,6 +9,35 @@
 
 ---
 
+## [v1.5.2] — January 2027
+**Platforms:** Linux (`.deb`), Android *(Shared Core — ready for upcoming Windows & iOS updates)*  
+**Highlights:** Cross-Engine Session Persistence (PostgreSQL `search_path`, Cassandra `USE`), MongoDB Bracket Notation & Clean DDL Logs, Multi-Dialect Table Creation Hardening, and RFC-4180 CSV/JSON/SQL Import-Export Reliability.
+
+### Improved
+- **Session Context Persistence:**
+  - **PostgreSQL:** Preserves `SET search_path` directives across separate console `RUN` executions and automatically replays active `search_path` after connection reconnects or transaction-pooled endpoints (while honoring `RESET search_path` / `RESET ALL` and keeping `SET LOCAL` transaction-scoped).
+  - **Apache Cassandra / ScyllaDB:** Preserves active `USE <keyspace>` context across separate `RUN` executions and restores it automatically on reconnect.
+- **MongoDB Console & Explorer:**
+  - Added full bracket notation support (`db["col-name"].find(...)` and `db['col-name'].find(...)`) for collection names containing hyphens, dots, spaces, or special characters across Console, Table Browser, CRUD actions, and ERD inspection.
+  - Standardized `drop()`, `createCollection()`, `dropDatabase()`, and `use <db>` console logs to display clear operation statuses (e.g. `DROP Collection 'orders'`) instead of `1 doc affected`.
+- **Cassandra / ScyllaDB Console:**
+  - Formatted `USE <keyspace>`, `CREATE`, `ALTER`, `DROP`, and non-DML `VOID` statements as concise `OK` status messages instead of `1 row`.
+- **SQL Query Formatter:**
+  - Preserved `--` single-line comments and `/* ... */` block comments cleanly when formatting SQL so queries following a comment line are never commented out.
+
+### Fixed
+- **Visual Add Table & Object CRUD (All 9 Engines):**
+  - Fixed Cassandra `CREATE TABLE` DDL generation by omitting unsupported CQL `NOT NULL` / `DEFAULT` clauses and ensuring a valid `PRIMARY KEY` is always emitted.
+  - Fixed composite `PRIMARY KEY` generation across all SQL dialects and Cassandra to emit a table-level `PRIMARY KEY (col1, col2)` clause instead of duplicate inline keys.
+  - Fixed Oracle `CREATE TABLE` execution by removing the trailing semicolon that could trigger `ORA-00911`.
+  - Fixed MongoDB collection rename to target the active database consistently and added empty-input guards for Cassandra and Redis CRUD dialogs.
+- **Import & Export (`CSV`, `JSON`, `SQL`):**
+  - Fixed RFC-4180 CSV import parsing for escaped double quotes (`""`) and multiline quoted cells, and added `\r` (CRLF) escaping to CSV export.
+  - Fixed JSON import to preserve SQL `NULL` values and nested JSON objects/arrays without stripping brackets, and hardened JSON export against ragged/short rows.
+  - Fixed SQL dump import splitting to respect semicolons inside string literals and PostgreSQL dollar-quoted (`$$...$$`) blocks.
+
+---
+
 ## [v1.5.1] — December 2026
 **Platforms:** Android, Windows, Linux (`.deb`) *(Shared Core — also prepared for upcoming iOS release)*  
 **Highlights:** Multi-Engine Console Stability, MongoDB Shell BSON Constructors, Consistent Redis `*SCAN` Inspection, Atomic Cassandra `BATCH` Scripting, and Cleaner Execution Diagnostics.

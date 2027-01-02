@@ -6,7 +6,7 @@ labels: bug
 ---
 
 ### Environment
-- **App Version:** (e.g. `1.5.1`)
+- **App Version:** (e.g. `1.5.2`)
 - **Platform / OS:** (e.g. Linux Mint 22 / Ubuntu 24.04 / Windows 11 / Android 14 / iOS 18)
 - **Database Engine & Version:** (e.g. PostgreSQL 16, MongoDB 7 Atlas, Redis 7, ScyllaDB, TiDB Cloud)
 
