@@ -67,17 +67,21 @@
 
 ## Quick Install on Linux (Debian / Ubuntu / Linux Mint)
 
-Download the latest `.deb` and `SHA256SUMS.txt` from [**GitHub Releases**](https://github.com/asepnet93/db-commanderx-studio/releases/latest), then verify and install:
+Download the latest `.deb`, `SHA256SUMS.txt`, and `SHA256SUMS.txt.asc` from [**GitHub Releases**](https://github.com/asepnet93/db-commanderx-studio/releases/latest), then verify and install:
 
 ```bash
-# 1. Verify package integrity
+# 1. (First time) Import the official release signing key
+curl -fsSL https://raw.githubusercontent.com/asepnet93/db-commanderx-studio/main/GPG-KEY.asc | gpg --import
+
+# 2. Verify cryptographic GPG signature & SHA-256 checksum
+gpg --verify SHA256SUMS.txt.asc SHA256SUMS.txt
 sha256sum -c SHA256SUMS.txt
 
-# 2. Install (or upgrade an existing installation safely)
+# 3. Install (or upgrade an existing installation safely)
 sudo apt install ./db-commanderx-studio_*.deb
 ```
 
-For detailed installation, ChromeOS Debian Linux notes, and uninstall steps, see [docs/INSTALL_LINUX.md](docs/INSTALL_LINUX.md).
+For the official GPG fingerprint (`E6FF 42B7 7F18 42A3 3056  61BE 4235 A9FE E8EE 3CE5`), see [SECURITY.md](SECURITY.md). For detailed installation, ChromeOS Debian Linux notes, and uninstall steps, see [docs/INSTALL_LINUX.md](docs/INSTALL_LINUX.md).
 
 ---
 
