@@ -6,8 +6,9 @@ Security updates and bug fixes are provided for the latest release line:
 
 | Version | Supported | Notes |
 | --- | :---: | --- |
-| `1.5.x` | ✅ | Active release (Linux `.deb`, Android, Windows) |
-| `< 1.5.0` | ❌ | Please upgrade to the latest `1.5.x` release |
+| `1.6.x` | ✅ | Active release (Linux `.deb` GPG-signed, Android, Windows) |
+| `1.5.x` | ✅ | Previous maintenance release |
+| `< 1.5.0` | ❌ | Please upgrade to the latest release |
 
 ## Verified Database Engine Compatibility
 
@@ -35,11 +36,31 @@ DB CommanderX Studio is designed for database administrators, system administrat
 
 ---
 
-## Verifying Linux `.deb` Packages
+## Verifying Linux `.deb` Packages (GPG + SHA-256)
 
-Every official Linux release published in [GitHub Releases](https://github.com/asepnet93/db-commanderx-studio/releases) includes a `SHA256SUMS.txt` checksum file. Always verify the package integrity before installing:
+Every official Linux release published in [GitHub Releases](https://github.com/asepnet93/db-commanderx-studio/releases) (starting with `v1.6.0`) includes both `SHA256SUMS.txt` and a detached cryptographic GPG signature `SHA256SUMS.txt.asc`.
+
+### Official Release Signing Key
+
+- **User ID:** `DB CommanderX Studio Release Signing Key <support@rubrikpulsa.com>`
+- **Algorithm:** RSA 4096-bit
+- **Fingerprint:** `E6FF 42B7 7F18 42A3 3056  61BE 4235 A9FE E8EE 3CE5`
+- **Public Key:** [`GPG-KEY.asc`](./GPG-KEY.asc) *(also attached to each GitHub Release)*
+
+### Step-by-Step Verification
 
 ```bash
+# 1. Import the official DB CommanderX Studio public signing key
+curl -fsSL https://raw.githubusercontent.com/asepnet93/db-commanderx-studio/main/GPG-KEY.asc | gpg --import
+
+# 2. Confirm the imported key fingerprint matches:
+#    E6FF 42B7 7F18 42A3 3056  61BE 4235 A9FE E8EE 3CE5
+gpg --fingerprint support@rubrikpulsa.com
+
+# 3. Verify the cryptographic signature on SHA256SUMS.txt
+gpg --verify SHA256SUMS.txt.asc SHA256SUMS.txt
+
+# 4. Verify the .deb package checksum
 sha256sum -c SHA256SUMS.txt
 ```
 
