@@ -9,6 +9,39 @@
 
 ---
 
+## [v1.6.0] — January 2027
+**Platforms:** Linux (`.deb` GPG-Signed), Android *(Shared Core — ready for upcoming Windows & iOS updates)*  
+**Highlights:** Cryptographic GPG Release Signing (Linux `.deb`), Run Statement at Cursor (`Ctrl+Enter`), Large Value Cell Inspector, Configurable Stop/Continue on Error, Commercial Seat License Activation (Desktop), and Live End-to-End Verification Across All 9 Engines (including Oracle 23ai & SQL Server 2022).
+
+### Added
+- **Cryptographic GPG Release Signing (Linux `.deb`):**
+  - Linux releases now include `SHA256SUMS.txt.asc` detached RSA-4096 GPG signatures alongside `SHA256SUMS.txt` and the official public key (`GPG-KEY.asc`) for enterprise `gpg --verify` workflows.
+- **Run Statement at Cursor (`Ctrl+Enter` / `Cmd+Enter`) vs Run All (`Ctrl+Shift+Enter`):**
+  - Execute a single statement at your cursor or highlighted selection without running the entire script, or run the full script with one shortcut across all 9 SQL and NoSQL engines.
+- **Large Value Preview & Cell Inspector Dialog:**
+  - Caps DataGrid cell previews safely at 64 KB to keep scrolling smooth, and opens a dedicated **Cell Inspector** on double-click with **Raw / Pretty JSON** toggle, payload size badge, truncation indicator, and one-click Copy.
+- **Stop on Error / Continue on Error Batch Toggle:**
+  - Switch between default **Stop on Error** (fail-fast) and **Continue on Error** directly from the Console toolbar across all 9 engines.
+- **Cassandra / ScyllaDB Keyspace Switcher & Visual Create Keyspace:**
+  - Switch keyspaces (`USER` vs `SYSTEM` read-only) directly from the Schema Explorer without reconnecting, create new keyspaces visually (including ScyllaDB `tablets = false` support), and insert `uuid()` / `toTimestamp(now())` with one click.
+- **Commercial Seat License Activation (Desktop):**
+  - Organizations and IT teams on Desktop (Linux / Windows) can activate Commercial Seat License keys in **Settings** with encrypted local storage and a 30-day offline grace period, while remaining **100% Free for Individual Developers & Students** with Zero-Telemetry.
+
+### Improved
+- **Oracle Database 23ai & SQL Server 2022 Console Intelligence:**
+  - Added native Oracle PL/SQL block (`DECLARE ... BEGIN ... END;`) and standalone `/` delimiter support so semicolons inside PL/SQL blocks are preserved intact.
+  - Added native SQL Server standalone `GO` batch separator support in the query splitter and cursor resolver.
+  - Accelerated Oracle schema discovery, table opening, primary keys, and ERD loading using fast `USER_*` data dictionary views and bulk column counts.
+- **Real-Time Explorer Auto-Sync:**
+  - Schema Explorer and keyspace lists now automatically synchronize after Console DDL (`CREATE`/`DROP TABLE`, `CREATE`/`DROP KEYSPACE`, `USE`, `db.col.drop()`).
+
+### Fixed
+- **MongoDB Empty-Collection Insert:** Enabled `+ Add Document` on newly created 0-document collections with dynamic schema-less `+ Field` input.
+- **PostgreSQL Typed Insert & Defaults:** Enabled automatic server-side type resolution (`stringtype=unspecified`) and omitted untouched blank columns on Insert Row so `SERIAL`/`BIGSERIAL` and `DEFAULT` expressions apply cleanly.
+- **Create Table Modal Feedback:** Added inline error banners and loading indicators directly inside the Create Table modal so server errors are never hidden behind the sheet.
+
+---
+
 ## [v1.5.2] — January 2027
 **Platforms:** Linux (`.deb`), Android *(Shared Core — ready for upcoming Windows & iOS updates)*  
 **Highlights:** Cross-Engine Session Persistence (PostgreSQL `search_path`, Cassandra `USE`), MongoDB Bracket Notation & Clean DDL Logs, Multi-Dialect Table Creation Hardening, and RFC-4180 CSV/JSON/SQL Import-Export Reliability.
