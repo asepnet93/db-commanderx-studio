@@ -9,6 +9,27 @@
 
 ---
 
+## [v1.6.1] — January 2027
+**Platforms:** Linux (`.deb` GPG-Signed), Android *(Shared Core — ready for upcoming Windows & iOS updates)*  
+**Highlights:** Manual Zero-Telemetry Desktop Update Check, All-9-Engine Safety Guardrails Across All Environments, and MQL/CQL/MySQL/PostgreSQL Parser & Splitter Hardening.
+
+### Added
+- **Manual Zero-Telemetry "Check for Updates" (Desktop):**
+  - Added a dedicated **Software Updates** card in **Settings** (`Check for Updates`) that checks GitHub Releases **only when you click**, displaying *Up to Date* or a direct *Download vX.Y.Z* button with zero background network calls.
+- **All-9-Engine Safety Guardrails (All Environments — `DEV`, `STG`, `PROD`):**
+  - **SQL Engines (PostgreSQL, MySQL, MariaDB, SQLite, SQL Server, Oracle):** Confirmation prompts before destructive DDL (`DROP DATABASE`, `DROP SCHEMA`, `DROP TABLE`, `TRUNCATE`) and unbounded DML warnings (`DELETE` / `UPDATE` without a `WHERE` clause).
+  - **MongoDB (MQL):** Confirmation prompts before `.drop()` / `.dropDatabase()` and unbounded mutation warnings for `.deleteMany({})` and `.updateMany({}, ...)`.
+  - **Redis:** Blocking command warning for `KEYS <pattern>` (recommending `SCAN 0 COUNT 100` while allowing intentional execution) and confirmation prompts for `FLUSHALL`, `FLUSHDB`, `SHUTDOWN`, and `DEBUG`.
+  - **Apache Cassandra / ScyllaDB (CQL):** Performance warnings for `ALLOW FILTERING` and unbounded `SELECT *` without `LIMIT`, plus confirmation prompts for `TRUNCATE`, `DROP KEYSPACE`, and `DROP TABLE`.
+
+### Fixed
+- **MongoDB MQL Parser (`DBC-MQL-001`):** Added native JavaScript regex literal support (`/pattern/flags`, including inner semicolons, character classes, and escaped slashes `\/`) without breaking `//` or `/* */` comments or `{ $regex, $options }` syntax.
+- **Cassandra CQL Splitter (`DBC-CQL-001`):** Kept malformed batch headers (e.g. `BEGIN LOGGED BATCH ... APPLY BATCH;`) intact as a single `[1/1]` statement so the server reports syntax errors cleanly, and enabled `$$...$$` dollar-quoting in CQL safety checks.
+- **MySQL / MariaDB SQL Splitter (`DBC-MYSQL-001`):** Added client-side `DELIMITER <token>` / `DELIMITER ;` directive handling for `CREATE PROCEDURE`/`TRIGGER`/`FUNCTION` blocks and preserved executable conditional comments (`/*!40101 ... */`).
+- **PostgreSQL SQL Splitter & Console Log Preview (`DBC-PG-001`):** Added nested block comment depth tracking (`/* outer /* inner */ outer */`) across splitting, safety checks, and console log snippets so outer comment text never leaks into logs.
+
+---
+
 ## [v1.6.0] — January 2027
 **Platforms:** Linux (`.deb` GPG-Signed), Android *(Shared Core — ready for upcoming Windows & iOS updates)*  
 **Highlights:** Cryptographic GPG Release Signing (Linux `.deb`), Run Statement at Cursor (`Ctrl+Enter`), Large Value Cell Inspector, Configurable Stop/Continue on Error, Commercial Seat License Activation (Desktop), and Live End-to-End Verification Across All 9 Engines (including Oracle 23ai & SQL Server 2022).
